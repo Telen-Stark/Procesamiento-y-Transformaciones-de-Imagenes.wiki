@@ -126,5 +126,11 @@ El programa ejecutable procesa las 10 imágenes pesadas secuencialmente. Por cad
 ```
 ## Demostración Visual del Pipeline y Transformaciones
 A continuación se muestra el comportamiento de cada paso sobre la `img1.bmp` del dataset de gran formato (>2000px):
-Escala de Grises (img2gray)	Salida de Histograma (histogramas.txt)
-[AQUÍ IRÍA LA IMAGEN ORIGINAL COLOR - img1.bmp]	[AQUÍ IRÍA LA IMAGEN RESULTANTE EN GRISES - img_grises.bmp]	[AQUÍ IRÍA UNA CAPTURA DEL ARCHIVO DE TEXTO O GRÁFICA DEL HISTOGRAMA GENERADO]
+
+### Paso 1: Lectura Original y Conversión a Escala de Grises
+Imagen de entrada (Gran Formato) | Escala de Grises (`img2gray`)
+
+### Paso 2: Ejecución de las 4 Transformaciones Paralelas
+
+##Métricas de Rendimiento y Comparativa entre Equipos
+Pruebas ejecutadas procesando el lote completo de 10 imágenes BMP de gran formato (>2000px) con 4 transformaciones concurrentes.
