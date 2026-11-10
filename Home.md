@@ -1,4 +1,4 @@
-# Bienvenidxz a nuestra wiki!
+# Bienvenidxs a nuestra wiki!
 
 ## Avance 1: Procesamiento Paralelo de Imágenes BMP (4 Transformaciones)
 Bienvenido a la documentación del primer avance del proyecto. En este módulo desarrollamos una solución de alto rendimiento en C con OpenMP para aplicar transformaciones digitales sobre imágenes de gran formato (resoluciones superiores a 2000x2000 píxeles) procesando hasta 4 transformaciones de forma paralela por cada imagen.
