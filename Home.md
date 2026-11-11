@@ -112,7 +112,7 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 
 | Imagen de entrada | Imagen en Escala de Grises | Salida de Histograma |
 | --- | --- | --- |
-| ![imagen](https://www.scottishspca.org/wp-content/uploads/2025/07/SSPCA-Shoot_05-1.jpg) |  ji | ji |
+| ![imagen](https://drive.google.com/file/d/1NCwX0tjJflaw80m2CsyWCpgVcjXMO7_1/view?usp=sharing) |  ji | ji |
 
 
 
