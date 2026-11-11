@@ -112,16 +112,16 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 
 | Imagen de entrada | Imagen en Escala de Grises |
 | :---: | :---: |
-| <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img_grises.jpg?raw=true" width="300"> |
+| <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> |
 
 ### Paso 2: Las 4 Transformaciones Paralelas Resultantes
 
 | Transformación | Imagen de Entrada | Imagen Resultante |
 | :---: | :---: | :---: |
-| Inversión Horizontal Grises (`inv_hor_bn`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/gris_horizontal.jpg?raw=true" width="300"> |
-| Inversión Vertical Grises (`inv_ver_bn`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/gris_vertical.jpg?raw=true" width="300"> |
-| Inversión Horizontal Color (`inv_hor_color`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/color_horizontal.jpg?raw=true" width="300"> |
-| Inversión Vertical Color (`inv_ver_color`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/color_vertical.jpg?raw=true" width="300"> |
+| Inversión Horizontal Grises (`inv_hor_bn`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/gris_horizontal.jpg?raw=true" width="300"> |
+| Inversión Vertical Grises (`inv_ver_bn`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/gris_vertical.jpg?raw=true" width="300"> |
+| Inversión Horizontal Color (`inv_hor_color`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/color_horizontal.jpg?raw=true" width="300"> |
+| Inversión Vertical Color (`inv_ver_color`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/color_vertical.jpg?raw=true" width="300"> |
 
 ## Métricas de Rendimiento y Comparativa entre Equipos
 Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>2000px de ancho/alto) realizando 4 transformaciones simultáneas por imagen.
