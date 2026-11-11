@@ -1,4 +1,4 @@
-# Bienvenidxs a nuestra wiki!
+# ¡Bienvenidxs a nuestra wiki!
 
 ## Avance 1: Procesamiento Paralelo de Imágenes BMP (4 Transformaciones)
 ¡Bienvenido a la Wiki de Image Transformations! Este proyecto es un sistema de procesamiento digital de imágenes de gran escala, desarrollado en lenguaje **C**.
