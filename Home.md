@@ -112,7 +112,7 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 
 | Imagen de entrada | Imagen en Escala de Grises | Salida de Histograma |
 | --- | --- | --- |
-| ![zebra](img9.jpg) |  ji | ji |
+| ![zebra](https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/22aadf1268307584665883cf8093ffaabd68cba9/img9.jpg) |  ji | ji |
 
 ### Paso 2: Las 4 Transformaciones Paralelas Resultantes
 
