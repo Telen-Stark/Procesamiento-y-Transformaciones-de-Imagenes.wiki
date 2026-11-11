@@ -124,7 +124,7 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 ## Métricas de Rendimiento y Comparativa entre Equipos
 Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>2000px de ancho/alto) realizando 4 transformaciones simultáneas por imagen.
 
-**Especificaciones de Hardware Evaluado**
+### Especificaciones de Hardware Evaluado
 
 | Componente | Máquina de Vale| Máquina de Mich| Máquina de Karen |
 | --- | --- | --- | --- |
@@ -134,7 +134,7 @@ Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>
 | Memoria RAM |  24GB | 24GB | 24GB |
 | Sistema Operativo |  macOS | macOS | Windows |
 
-**Tiempos de Procesamiento (Segundos)**
+### Tiempos de Procesamiento (Segundos)
 
 | No. de Threads | Tiempo Vale | Tiempo Mich | Tiempo Karen |
 | --- | --- | --- | --- |
