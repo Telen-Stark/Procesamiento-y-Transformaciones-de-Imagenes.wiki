@@ -110,7 +110,7 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 
 ### Paso 1: Conversión de Original a Escala de Grises
 | Imagen de entrada | Imagen en Escala de Grises | Salida de Histograma |
-| ![Imagen en grises](https://drive.google.com/file/d/15V9iRghaEOIpUp_NZT0YwKyBJedGA-Wa/view?usp=sharing) | | |
+| ji |  ji | ji |
 
 
 ### Paso 2: Las 4 Transformaciones Paralelas Resultantes
