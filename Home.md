@@ -111,8 +111,8 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 ### Paso 1: Conversión de Original a Escala de Grises
 
 | Imagen de entrada | Imagen en Escala de Grises |
-| --- | --- | --- |
-| ![zebra](https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img9.jpg?raw=true) |  ![imagen_grises](https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img_grises.jpg?raw=true) |
+| :---: | :---: |
+| <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/img_grises.jpg?raw=true" width="300"> |
 
 ### Paso 2: Las 4 Transformaciones Paralelas Resultantes
 
