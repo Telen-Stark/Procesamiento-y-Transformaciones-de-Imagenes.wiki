@@ -112,7 +112,7 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 
 | Imagen de entrada | Imagen en Escala de Grises | Salida de Histograma |
 | --- | --- | --- |
-| ![imagen](https://www.google.com/url?sa=t&source=web&rct=j&url=https%3A%2F%2Funsplash.com%2Fes%2Ffotos%2Fcebra-en-campo-de-hierba-verde-durante-el-dia-A-IsjKpPXCE&ved=0CBcQjRxqFwoTCOj6ka_5gJgDFQAAAAAdAAAAABAP&opi=89978449) |  ji | ji |
+| ![imagen](https://ibb.co/xtGH2th3) |  ji | ji |
 
 ### Paso 2: Las 4 Transformaciones Paralelas Resultantes
 
