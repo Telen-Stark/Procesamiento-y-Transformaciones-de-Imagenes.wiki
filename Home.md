@@ -112,8 +112,9 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 
 | Imagen de entrada | Imagen en Escala de Grises | Salida de Histograma |
 | --- | --- | --- |
-| ![imagen](https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTWq4NcuOwdFUBLDVXB-O95FlRnXqvoxzD5G3-g7ENISA205Ecmtjs12tk-S9GFRBlGp97O0WSP6L9Moc1yprJTJffPIIT9GIs5UpvlVw&s=10) |  ji | ji |
+| ji |  ji | ji |
 
+![imagen](https://www.scottishspca.org/wp-content/uploads/2025/07/SSPCA-Shoot_05-1.jpg)
 
 ### Paso 2: Las 4 Transformaciones Paralelas Resultantes
 
