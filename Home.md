@@ -109,7 +109,9 @@ En palabras sencillas: **OpenMP** toma las 4 tareas y le asigna una a cada hilo 
 A continuación se ilustra el flujo y el resultado final que produce el programa al procesar una imagen de prueba:
 
 ### Paso 1: Conversión de Original a Escala de Grises
+
 | Imagen de entrada | Imagen en Escala de Grises | Salida de Histograma |
+| --- | --- | --- |
 | ji |  ji | ji |
 
 
