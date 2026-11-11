@@ -117,12 +117,39 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 
 ### Paso 2: Las 4 Transformaciones Paralelas Resultantes
 
+| Transformación | Imagen de Entrada | Imagen Resultante |
+| --- | --- | --- |
+| ji |  ji | ji |
+
 ## Métricas de Rendimiento y Comparativa entre Equipos
 Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>2000px de ancho/alto) realizando 4 transformaciones simultáneas por imagen.
 
 **Especificaciones de Hardware Evaluado**
 
+| Componente | Máquina de Vale| Máquina de Mich| Máquina de Karen |
+| --- | --- | --- | --- |
+| Procesador |  Apple M2 | Apple M4 Pro | 13th Gen Intel(R) Core(TM) i5-13420H |
+| Núcleos |  8 | 12 | 8 |
+| Frecuencia de operación |  3.49 GHz | 4.5 GHz | 2.10 GHz |
+| Memoria RAM |  24GB | 24GB | 24GB |
+| Sistema Operativo |  macOS | macOS | Windows |
+
 **Tiempos de Procesamiento (Segundos)**
+
+| No. de Threads | Tiempo Vale | Tiempo Mich | Tiempo Karen |
+| --- | --- | --- | --- |
+| 4 | 2.385262 | 1.825027 | 2.419 |
+| 10 | 2.258745 | 1.207981 | 2.334 |
+| 25 | 2.205196 | 1.080578 | 2.292 |
+| 50 | 2.257733 | 1.298556 | 2.288 |
+| 80 | 2.444977 | 1.125674 | 2.611 |
+| 100 | 2.798208 | 1.096753 | 2.402 |
+| 160 | 2.307326 | 1.144405 | 2.369 |
+| 200 | 2.608322 | 1.316781 | 2.609 |
+| 400 | 2.433432 | 1.104456 | 2.466 |
+| 800 | 2.763979 | 1.137886 | 2.277 |
+| 1500 | 2.2973 | 1.062567 | 2.264 |
+| Promedio final | 2.432770909 | 1.218242182 | 2.393727273 |
 
 **Gráfica Comparativa de Tiempos**
 [AQUÍ IRÍA LA IMAGEN DE LA GRÁFICA DE BARRAS QUE COMPARA EL TIEMPO PROMEDIO DE LOS 3 EQUIPOS]
