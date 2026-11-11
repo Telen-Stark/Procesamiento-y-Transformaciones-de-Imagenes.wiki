@@ -153,9 +153,9 @@ Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>
 | 1500 | 2.2973 | 1.062567 | 2.264 |
 | Promedio final | 2.432770909 | 1.218242182 | 2.393727273 |
 
-**Gráfica Comparativa de Tiempos**
+### Gráfica Comparativa de Tiempos
 
-<img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/Gr%C3%A1fica%20comparativa%20de%20tiempos.png?raw=true" width="300">
+<img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/Gr%C3%A1fica%20comparativa%20de%20tiempos.png?raw=true" width="1000">
 
 ### Análisis de Resultados
 **¿Por qué un equipo fue más rápido?** Las computadoras con más núcleos e hilos (como el Equipo de Mich) pueden procesar las 4 transformaciones de OpenMP de manera 100% independiente, sin tener que esperar a que se libere la CPU.
