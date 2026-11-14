@@ -54,6 +54,13 @@ ab[b]++; ag[g]++; ar[r]++;
 
 ### 2. Inversión Horizontal: `invHorizontal()`
 Esta función crea un efecto espejo de izquierda a derecha.
+
+* **Gestión de Memoria Dinámica (`malloc`):** Como procesamos imágenes de gran formato (más de 2000 píxeles de ancho), no sabemos su tamaño exacto hasta abrir el archivo. Por ello, usamos `malloc` para reservar espacio en la memoria RAM de forma dinámica. En esta función reservamos **dos bufers** del tamaño exacto de una fila (`row_padded`): uno para leer la fila original (`in_row`) y otro para armar la fila invertida (`out_row`) sin sobrescribir datos antes de tiempo.
+```
+unsigned char *in_row = (unsigned char *)malloc(row_padded);  // Fila original
+unsigned char *out_row = (unsigned char *)malloc(row_padded); // Fila espejo
+```
+
 * **Los índices:** Leemos los píxeles de izquierda a derecha ($x$), pero los escribimos en la fila de salida en la posición invertida $(\text{ancho} - 1 - x)$.
 ```
 for (int x = 0; x < width; x++) {
@@ -68,6 +75,12 @@ for (int x = 0; x < width; x++) {
 
 ### 3. Inversión Vertical: `invVertical()`
 Esta función voltea la imagen de arriba hacia abajo.
+
+* **Gestión de Memoria Dinámica (malloc):** A diferencia de la inversión horizontal, aquí no necesitamos alterar el orden interno de los píxeles dentro de una misma fila, sino únicamente cambiar el orden en el que se escriben las filas completas. Por eso, solo reservamos un único bufer temporal (row) con malloc del tamaño de row_padded, el cual se reutiliza como puente para transportar cada fila leída hacia el archivo de salida.
+```
+unsigned char *row = (unsigned char *)malloc(row_padded); // Único búfer puente
+```
+
 * **La lectura inversa:** En lugar de leer desde la fila $0$ hasta la última, colocamos el puntero del archivo en la última fila y leemos hacia atrás usando `fseek`. 
 ```
 // Empezamos en la última fila (height - 1) y bajamos hasta la 0
