@@ -196,9 +196,13 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 | Inversión Vertical Grises (`inv_ver_bn`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/gris_vertical.jpg?raw=true" width="300"> |
 | Inversión Horizontal Color (`inv_hor_color`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/color_horizontal.jpg?raw=true" width="300"> |
 | Inversión Vertical Color (`inv_ver_color`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/color_vertical.jpg?raw=true" width="300"> |
+| Desenfoque Grises (`blur_bn`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/blur_bn.jpg?raw=true" width="300"> |
+| Desenfoque Color (`blur_color`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/blur_color.jpg?raw=true" width="300"> |
+| Detección de bordes (Gradiente X) (`bordes_x`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/bordes_x.jpg?raw=true" width="300"> |
+| Detección de bordes (Gradiente Y) (`bordes_y`) | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/bordes_y.jpg?raw=true" width="300"> |
 
 ## Métricas de Rendimiento y Comparativa entre Equipos
-Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>2000px de ancho/alto) realizando 4 transformaciones simultáneas por imagen.
+Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>2000px de ancho/alto) realizando 8 transformaciones simultáneas por imagen.
 
 ### Especificaciones de Hardware Evaluado
 
