@@ -235,9 +235,3 @@ Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>
 **¿Por qué un equipo fue más rápido?** Las computadoras con más núcleos e hilos (como el Equipo de Mich) pueden procesar las 4 transformaciones de OpenMP de manera 100% independiente, sin tener que esperar a que se libere la CPU.
 
 **El cuello de botella de la memoria:** Al procesar imágenes gigantes (>2000px), el disco duro lee y escribe muchos megabytes constantemente (`fread`/`fwrite`). Las computadoras con disco de estado sólido (SSD NVMe) más rápido ganaron ventaja en tiempo real.
-
-### Resumen del Avance (13 de Noviembre)
-* Procesamiento de 10 imágenes BMP de gran formato.
-* Implementación exitosa de 4 transformaciones simultáneas usando OpenMP.
-* Generación de escala de grises e histogramas en archivo de texto.
-* Métricas comparativas recolectadas en 3 computadoras de prueba.
