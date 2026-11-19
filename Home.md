@@ -91,6 +91,31 @@ for (int i = height - 1; i >= 0; i--) {
 }
 ```
 
+### 4. Desenfoque por Kernel definido: `blur()`
+Esta función aplica un efecto de suavizado promediando los colores de los píxeles vecinos dentro de un radio definido (`kernel_size`, configurado a `50` en nuestras pruebas). Se aplica tanto a color (`blur_color`) como en escala de grises (`blur_bn`).
+
+* **Gestión de Memoria (Punteros Dobles `**`):** A diferencia de las inversiones anteriores que solo necesitaban 1 o 2 filas en RAM, para desenfocar un píxel necesitamos conocer los píxeles de arriba y de abajo. Por ello, reservamos **tres matrices completas** en memoria dinámica (`input_rows`, `temp_rows` y `output_rows`) usando arreglos de punteros (`malloc`) para cargar toda la imagen.
+```
+unsigned char** input_rows  = (unsigned char**)malloc(height * sizeof(unsigned char*));
+unsigned char** temp_rows   = (unsigned char**)malloc(height * sizeof(unsigned char*));
+unsigned char** output_rows = (unsigned char**)malloc(height * sizeof(unsigned char*));
+```
+
+* **Optimización en 2 pasitos:** Calcular un kernel de 50x50 directamente exigiría 2,500 operaciones por píxel. Para evitar que el tiempo de ejecución se dispare, dividimos el filtro en dos pasadas, la primera horizontal que se guarda en `temp_rows`, y luego vertical guardándolo en `output_rows`, reduciendo la carga a solo 100 operaciones por píxel (50 + 50).
+```
+// Paso 1: Promedio horizontal hacia matriz temporal
+for (int dx = -k; dx <= k; dx++) {
+    sumB += input_rows[y][idx + 0];
+    sumG += input_rows[y][idx + 1];
+    sumR += input_rows[y][idx + 2];
+    count++;
+}
+temp_rows[y][index + 0] = sumB / count;
+```
+
+### 5.Detección de Bordes Verticales (Gradiente en X): `bordesX()`
+
+
 ## Paralelización (`demo_lib_v2.c`)
 El archivo principal controla el tiempo y reparte el trabajo entre hilos del procesador.
 
