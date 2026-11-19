@@ -1,6 +1,6 @@
 # ¡Bienvenidxs a nuestra wiki!
 
-## Avance 1: Procesamiento Paralelo de Imágenes BMP (4 Transformaciones)
+## Procesamiento Paralelo de Imágenes BMP (8 Transformaciones)
 ¡Bienvenido a la Wiki de Image Transformations! Este proyecto es un sistema de procesamiento digital de imágenes de gran escala, desarrollado en lenguaje **C**.
 El objetivo principal es tomar 10 imágenes de gran formato (resoluciones mayores a 2000x2000 pixeles) y aplicarles transformaciones visuales de manera simultánea (en paralelo) usando la tecnología **OpenMP** para aprovechar todos los núcleos del procesador.
 
@@ -114,34 +114,70 @@ temp_rows[y][index + 0] = sumB / count;
 ```
 
 ### 5.Detección de Bordes Verticales (Gradiente en X): `bordesX()`
+Esta función resalta los contornos verticales de la imagen en escala de grises mediante el Operador de Sobel (derivada parcial respecto al eje X).
 
+* **Gestión de memoria (`malloc` vs `calloc`):** Cargamos la imagen de entrada con `malloc`, pero para la matriz de salida (out_rows) utilizamos `calloc`. Esto garantiza que toda la imagen resultante inicie rellena de ceros (color negro puro), evitando que los bordes exteriores de 1 píxel que no procesa el kernel queden con "basura" de memoria.
+```
+in_rows[y]  = (unsigned char *)malloc(row_padded);
+out_rows[y] = (unsigned char *)calloc(row_padded, sizeof(unsigned char)); // Inicializa en negro (0)
+```
+
+* **Convolución con Kernel Sobel $G_x$:** Deslizamos una matriz de 3x3 sobre cada píxel para medir cambios bruscos de intensidad de izquierda a derecha. Si la diferencia es alta, el píxel se pinta de blanco, pero si es uniforme, se queda negro.
+```
+int Gx[3][3] = {
+    {-1, 0, 1},
+    {-2, 0, 2},
+    {-1, 0, 1}
+};
+// Multiplicación de vecinos por los pesos de la matriz
+sumB += in_rows[y + ky][idx + 0] * weight;
+```
+
+### 6. Detección de Bordes Horizontales (Gradiente en Y): `bordesY()`
+Complementa a la función anterior detectando las líneas y contornos horizontales de la imagen en escala de grises (derivada parcial respecto al eje Y).
+
+* **Convolución con Kernel Sobel $G_y$:** Utiliza exactamente la misma arquitectura matricial de memoria dinámica, pero rota los pesos de la matriz de convolución $90^\circ$ para detectar cambios de brillo de arriba hacia abajo. Además, aplica saturación (abs() y tope en 255) para evitar desbordamientos de color.
+```
+int Gy[3][3] = {
+    {-1, -2, -1},
+    { 0,  0,  0},
+    { 1,  2,  1}
+};
+// Valor absoluto y control de saturación (0 a 255)
+sumB = abs(sumB); if (sumB > 255) sumB = 255;
+```
 
 ## Paralelización (`demo_lib_v2.c`)
 El archivo principal controla el tiempo y reparte el trabajo entre hilos del procesador.
 
-**¿Cómo logramos que 4 cosas sucedan al mismo tiempo sin que la compu muera en el intento?**
-Utilizamos OpenMP. En lugar de procesar una transformación tras otra (lo que tardaría 4 veces más), le indicamos al procesador que cree una zona de secciones paralelas:
+**¿Cómo logramos que 8 cosas sucedan al mismo tiempo sin que la compu muera en el intento?**
+Utilizamos OpenMP. En lugar de procesar una transformación tras otra (lo que tardaría 8 veces más), le indicamos al procesador que cree una zona de secciones paralelas:
 ```
 #pragma omp parallel
 {
     #pragma omp sections
     {
         #pragma omp section
-        { invHorizontal("img_grises.bmp", out_h_bn); } // Tarea 1: Espejo Horizontal Grises
-
+        { invHorizontal("img_grises.bmp", out_h_bn); }      // 1. Espejo Horiz. Grises
         #pragma omp section
-        { invVertical("img_grises.bmp", out_v_bn); }   // Tarea 2: Espejo Vertical Grises
-
+        { invVertical("img_grises.bmp", out_v_bn); }        // 2. Espejo Vert. Grises
         #pragma omp section
-        { invHorizontal(imagenes[i], out_h_color); }  // Tarea 3: Espejo Horizontal Color
-
+        { invHorizontal(imagenes[i], out_h_color); }        // 3. Espejo Horiz. Color
         #pragma omp section
-        { invVertical(imagenes[i], out_v_color); }    // Tarea 4: Espejo Vertical Color
+        { invVertical(imagenes[i], out_v_color); }          // 4. Espejo Vert. Color
+        #pragma omp section
+        { blur("img_grises.bmp", out_blur_bn, 50); }        // 5. Desenfoque Grises (K=50)
+        #pragma omp section
+        { blur(imagenes[i], out_blur_color, 50); }          // 6. Desenfoque Color (K=50)
+        #pragma omp section
+        { bordesX("img_grises.bmp", out_bx); }              // 7. Bordes Verticales (Sobel X)
+        #pragma omp section
+        { bordesY("img_grises.bmp", out_by); }              // 8. Bordes Horizontales (Sobel Y)
     }
 }
 ```
 
-En palabras sencillas: **OpenMP** toma las 4 tareas y le asigna una a cada hilo o núcleo disponible de tu computadora, ejecutándose exactamente al mismo tiempo.
+En palabras sencillas: **OpenMP** toma las 8 tareas y le asigna una a cada hilo o núcleo disponible de tu computadora, ejecutándose exactamente al mismo tiempo.
 
 ## Demostración Visual de las Transformaciones
 A continuación se ilustra el flujo y el resultado final que produce el programa al procesar una imagen de prueba:
@@ -152,7 +188,7 @@ A continuación se ilustra el flujo y el resultado final que produce el programa
 | :---: | :---: |
 | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img9.jpg?raw=true" width="300"> | <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/img_grises.jpg?raw=true" width="300"> |
 
-### Paso 2: Las 4 Transformaciones Paralelas Resultantes
+### Paso 2: Las 8 Transformaciones Paralelas Resultantes
 
 | Transformación | Imagen de Entrada | Imagen Resultante |
 | :---: | :---: | :---: |
@@ -174,7 +210,7 @@ Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>
 | Memoria RAM |  24GB | 24GB | 24GB |
 | Sistema Operativo |  macOS | macOS | Windows |
 
-### Tiempos de Procesamiento (Segundos)
+### Tiempos de Procesamiento (4 transformaciones - Avance 1)
 
 | No. de Threads | Tiempo Vale | Tiempo Mich | Tiempo Karen |
 | --- | --- | --- | --- |
