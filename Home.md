@@ -235,7 +235,85 @@ Probamos nuestro programa procesando el lote completo de 10 imágenes pesadas (>
 
 <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/Gr%C3%A1fica%20comparativa%20de%20tiempos%20(4%20transformaciones).png?raw=true" width="600">
 
-### Análisis de Resultados
+
+### Tiempos de Procesamiento (8 transformaciones - Avance 2)
+
+En el segundo avance se realizaron pruebas de rendimiento procesando 10 imágenes BMP de gran tamaño, aplicando 8 transformaciones mediante OpenMP. Se evaluaron diferentes cantidades de hilos (threads) en los tres equipos para analizar su impacto en el tiempo total de ejecución.
+
+| No. de Threads | Tiempo Vale (s) | Tiempo Mich (s) | Tiempo Karen (s) |
+| --- | --- | --- | --- |
+| 4 | 46.377504 | 31.567799 | 35.434 |
+| 10 | 46.807957 | 31.902456 | 38.408 |
+| 25 | 47.001149 | 31.831135 | 39.800 |
+| 50 | 46.916285 | 32.033893 | 41.999 |
+| 80 | 46.461719 | 31.989500 | 41.278 |
+| 100 | 46.414852 | 32.001101 | 39.641 |
+| 160 | 46.596398 | 32.046853 | 35.093 |
+| 200 | 46.782877 | 32.064070 | 34.778 |
+| 400 | 46.373726 | 32.128828 | 39.018 |
+| 800 | 46.827848 | 32.097044 | 38.351 |
+| 1500 | 46.269312 | 32.028362 | 34.577 |
+| **Promedio de las mediciones** | **46.620875** | **31.971913** | **38.034273** |
+
+
+### Gráfica Comparativa de Tiempos (Avance 2)
+
+La siguiente gráfica muestra el comportamiento de los tiempos de ejecución de los tres equipos al variar la cantidad de threads, manteniendo las 8 transformaciones del segundo avance.
+
+<img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/Grafica_comparativa_Avance_2.png?raw=true" width="700">
+
+
+### Análisis de Resultados (Avance 1)
 **¿Por qué un equipo fue más rápido?** Las computadoras con más núcleos e hilos (como el Equipo de Mich) pueden procesar las 4 transformaciones de OpenMP de manera 100% independiente, sin tener que esperar a que se libere la CPU.
 
 **El cuello de botella de la memoria:** Al procesar imágenes gigantes (>2000px), el disco duro lee y escribe muchos megabytes constantemente (`fread`/`fwrite`). Las computadoras con disco de estado sólido (SSD NVMe) más rápido ganaron ventaja en tiempo real.
+
+
+### Análisis de Resultados (Avance 2)
+
+**1. Comparación del rendimiento entre equipos**
+
+Durante el segundo avance se observó una diferencia significativa en los tiempos de ejecución de los tres equipos al realizar las 8 transformaciones.
+
+- **Equipo de Mich (Apple M4 Pro):** presentó el mejor rendimiento, con un promedio de 31.97 segundos.
+- **Equipo de Karen (Intel Core i5-13420H):** obtuvo un promedio de 38.03 segundos, posicionándose en segundo lugar.
+- **Equipo de Vale (Apple M2):** registró un promedio de 46.62 segundos, siendo el equipo con mayor tiempo de procesamiento.
+
+El equipo de Mich fue aproximadamente un 31.4% más rápido que el de Vale, considerando la reducción del tiempo de ejecución, y un 15.9% más rápido que el de Karen.
+
+**2. Impacto del número de threads**
+
+A pesar de aumentar la cantidad de threads desde 4 hasta 1500, no se observó una reducción significativa y sostenida del tiempo de ejecución.
+
+En los equipos de Vale y Mich los tiempos permanecieron relativamente constantes, mientras que el equipo de Karen presentó mayores fluctuaciones.
+
+Esto indica que aumentar el número de threads no garantiza una mejora del rendimiento, especialmente cuando la cantidad de hilos supera los recursos físicos disponibles en el procesador.
+
+**3. Incremento de la carga computacional**
+
+A diferencia del primer avance, que realizaba 4 transformaciones de inversión horizontal y vertical, el segundo avance incorporó cuatro operaciones adicionales:
+
+- Desenfoque en escala de grises.
+- Desenfoque a color.
+- Detección de bordes mediante Sobel X.
+- Detección de bordes mediante Sobel Y.
+
+Estas nuevas operaciones requieren un mayor número de cálculos por píxel y un uso adicional de memoria dinámica.
+
+Por esta razón, los tiempos de procesamiento aumentaron considerablemente respecto al primer avance.
+
+**4. Limitaciones de la paralelización**
+
+La paralelización mediante OpenMP permite distribuir las transformaciones en secciones independientes. Sin embargo, el desempeño también depende del acceso a memoria, las operaciones de lectura y escritura de archivos y el costo computacional de cada transformación.
+
+El desenfoque y la detección de bordes requieren procesar múltiples píxeles vecinos, lo que representa una carga considerablemente mayor que las inversiones horizontal y vertical.
+
+Además, crear una cantidad excesiva de threads puede generar sobrecarga de administración sin proporcionar una mejora proporcional.
+
+**5. Conclusión del Avance 2**
+
+Los resultados demuestran que el rendimiento del procesamiento paralelo depende tanto de las características del hardware como de la complejidad de las operaciones realizadas.
+
+El equipo con procesador Apple M4 Pro obtuvo el menor tiempo de ejecución promedio. Sin embargo, ninguno de los tres equipos mostró mejoras sostenidas al incrementar excesivamente el número de threads.
+
+Por lo tanto, se concluye que la optimización del programa no consiste únicamente en aumentar la cantidad de hilos, sino también en mejorar la distribución de tareas, reducir los accesos innecesarios a memoria y optimizar las operaciones de procesamiento de imágenes.
