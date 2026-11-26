@@ -263,57 +263,27 @@ La siguiente gráfica muestra el comportamiento de los tiempos de ejecución de 
 <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/Grafica_comparativa_Avance_2.png?raw=true" width="700">
 
 
-### Análisis de Resultados (Avance 1)
-**¿Por qué un equipo fue más rápido?** Las computadoras con más núcleos e hilos (como el Equipo de Mich) pueden procesar las 4 transformaciones de OpenMP de manera 100% independiente, sin tener que esperar a que se libere la CPU.
+### Análisis de Resultados
 
-**El cuello de botella de la memoria:** Al procesar imágenes gigantes (>2000px), el disco duro lee y escribe muchos megabytes constantemente (`fread`/`fwrite`). Las computadoras con disco de estado sólido (SSD NVMe) más rápido ganaron ventaja en tiempo real.
+#### 1. Rendimiento por equipo
+Al ejecutar las 8 transformaciones, los tiempos promedio fueron:
 
+| Equipo | Procesador | Tiempo promedio | Diferencia relativa |
+| :--- | :--- | :--- | :--- |
+| **Mich** | Apple M4 Pro | **31.97 s** | 31.4% más rápido que Vale y 15.9% más rápido que Karen |
+| **Karen** | Intel Core i5-13420H | **38.03 s** | 18.4% más rápido que Vale |
+| **Vale** | Apple M2 | **46.62 s** | Tiempo base de referencia |
 
-### Análisis de Resultados (Avance 2)
+La ventaja del equipo de Mich se debe a una mayor cantidad de núcleos físicos (evitando colas de espera en la CPU) y a una mayor velocidad de lectura/escritura en su SSD NVMe al manipular imágenes de gran tamaño (`> 2000 px`).
 
-**1. Comparación del rendimiento entre equipos**
+#### 2. Impacto de los *threads* (4 a 1500)
+Aumentar los hilos no redujo los tiempos de forma sostenida: los equipos Apple se mantuvieron estables y el de Karen presentó fluctuaciones. Superar los núcleos físicos disponibles genera sobrecarga de administración (*overhead*) sin mejorar el rendimiento.
 
-Durante el segundo avance se observó una diferencia significativa en los tiempos de ejecución de los tres equipos al realizar las 8 transformaciones.
+#### 3. Carga computacional y cuellos de botella
+A diferencia del Avance 1 (4 inversiones simples), integrar desenfoques (grises/color) y detección de bordes (Sobel X/Y) elevó drásticamente el tiempo de ejecución. Estas operaciones exigen:
+* Cálculos intensivos sobre píxeles vecinos.
+* Mayor reserva y uso de memoria dinámica.
+* Constante acceso a disco mediante operaciones `fread` y `fwrite`.
 
-- **Equipo de Mich (Apple M4 Pro):** presentó el mejor rendimiento, con un promedio de 31.97 segundos.
-- **Equipo de Karen (Intel Core i5-13420H):** obtuvo un promedio de 38.03 segundos, posicionándose en segundo lugar.
-- **Equipo de Vale (Apple M2):** registró un promedio de 46.62 segundos, siendo el equipo con mayor tiempo de procesamiento.
-
-El equipo de Mich fue aproximadamente un 31.4% más rápido que el de Vale, considerando la reducción del tiempo de ejecución, y un 15.9% más rápido que el de Karen.
-
-**2. Impacto del número de threads**
-
-A pesar de aumentar la cantidad de threads desde 4 hasta 1500, no se observó una reducción significativa y sostenida del tiempo de ejecución.
-
-En los equipos de Vale y Mich los tiempos permanecieron relativamente constantes, mientras que el equipo de Karen presentó mayores fluctuaciones.
-
-Esto indica que aumentar el número de threads no garantiza una mejora del rendimiento, especialmente cuando la cantidad de hilos supera los recursos físicos disponibles en el procesador.
-
-**3. Incremento de la carga computacional**
-
-A diferencia del primer avance, que realizaba 4 transformaciones de inversión horizontal y vertical, el segundo avance incorporó cuatro operaciones adicionales:
-
-- Desenfoque en escala de grises.
-- Desenfoque a color.
-- Detección de bordes mediante Sobel X.
-- Detección de bordes mediante Sobel Y.
-
-Estas nuevas operaciones requieren un mayor número de cálculos por píxel y un uso adicional de memoria dinámica.
-
-Por esta razón, los tiempos de procesamiento aumentaron considerablemente respecto al primer avance.
-
-**4. Limitaciones de la paralelización**
-
-La paralelización mediante OpenMP permite distribuir las transformaciones en secciones independientes. Sin embargo, el desempeño también depende del acceso a memoria, las operaciones de lectura y escritura de archivos y el costo computacional de cada transformación.
-
-El desenfoque y la detección de bordes requieren procesar múltiples píxeles vecinos, lo que representa una carga considerablemente mayor que las inversiones horizontal y vertical.
-
-Además, crear una cantidad excesiva de threads puede generar sobrecarga de administración sin proporcionar una mejora proporcional.
-
-**5. Conclusión del Avance 2**
-
-Los resultados demuestran que el rendimiento del procesamiento paralelo depende tanto de las características del hardware como de la complejidad de las operaciones realizadas.
-
-El equipo con procesador Apple M4 Pro obtuvo el menor tiempo de ejecución promedio. Sin embargo, ninguno de los tres equipos mostró mejoras sostenidas al incrementar excesivamente el número de threads.
-
-Por lo tanto, se concluye que la optimización del programa no consiste únicamente en aumentar la cantidad de hilos, sino también en mejorar la distribución de tareas, reducir los accesos innecesarios a memoria y optimizar las operaciones de procesamiento de imágenes.
+#### Conclusión
+> El rendimiento paralelo con OpenMP no mejora simplemente creando cientos de *threads*. La verdadera optimización depende de equilibrar la carga entre los núcleos físicos reales del procesador y reducir los cuellos de botella en el acceso a memoria y disco.
