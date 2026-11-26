@@ -10,7 +10,8 @@ El objetivo principal es tomar 10 imágenes de gran formato (resoluciones mayore
 * Paralelización (`demo_lib_v2.c`)
 * Demostración Visual de las Transformaciones
 * Métricas y Comparativa de Rendimiento
-* Resumen del Avance (13 de Noviembre)
+* La interfaz
+* Conclusiones y Análisis de Resultados
 
 ## ¿Cómo funciona el proyecto por dentro?
 
@@ -262,6 +263,58 @@ La siguiente gráfica muestra el comportamiento de los tiempos de ejecución de 
 
 <img src="https://github.com/Telen-Stark/Procesamiento-y-Transformaciones-de-Imagenes/blob/main/imagenes/Grafica_comparativa_Avance_2.png?raw=true" width="700">
 
+
+## La interfaz: 🌸 POOKIES ♡ Image Studio — Interfaz Gráfica y Arquitectura
+
+**POOKIES ♡ Image Studio** es la interfaz gráfica que desarrollamos para interactuar con el motor de procesamiento paralelo de imágenes BMP de 24 bits del que hablamos en toda esta wiki. Combina una interfaz visual construida en Python con un motor de alto rendimiento en lenguaje C paralelizado con OpenMP.
+
+"La interfaz" en sí, se divide en dos capas que se comunican mediante procesos del sistema operativo:
+
+* **Frontend / Interfaz Gráfica (`pookies_qt.py`):** Desarrollado en **Python** utilizando **PySide6 (Qt for Python)** con estilo visual `Fusion` y hojas de estilo personalizadas (QSS) en tonos pastel. Emplea `PySide6.QtCharts`.
+* **Backend / Motor de Procesamiento (`pookies_engine.c`):** Desarrollado en **C** con soporte para **OpenMP (`omp.h`)** y vinculado a la librería de transformaciones `img_trans_v2.h` para la manipulación directa de archivos BMP.
+
+
+### Arquitectura y Flujo de Funcionamiento
+
+Para evitar que el procesamiento pesado de imágenes congele la interfaz gráfica, la aplicación utiliza un esquema basado en hilos y procesos más chiquitos, algo así como el divide y vencerás (una disculpa, el trauma jajaja lol):
+
+1. **Selección y preparación:** El usuario selecciona una imagen (o imágenes) `.bmp` desde la interfaz; el programa la copia al directorio de trabajo `img/`.
+2. **Ejecución:** Al iniciar una transformación, la interfaz lanza un hilo secundario (`QThread`) para mantener la ventana activa por decirlo así.
+3. **Invocación del motor C:** El hilo secundario ejecuta el binario compilado (`pookies_engine.exe`) mediante `subprocess.run()`, pasándole por línea de comandos la operación, el número de hilos (`threads`), el nombre del archivo y el tamaño del *kernel*.
+4. **Procesamiento paralelo:** El motor en C valida los parámetros, configura los hilos con `omp_set_num_threads()`, mide el tiempo exacto de ejecución con `omp_get_wtime()` y genera los archivos resultantes en `img/`.
+5. **Retorno y archivado:** El motor imprime por salida estándar una cadena estructurada (`OK|operacion|threads|segundos`). Python captura este tiempo, respalda los resultados en la carpeta `resultados/<nombre_imagen>/`, actualiza la galería y lo registra en la tabla de rendimiento.
+
+
+### Módulos y Funciones de la Interfaz (`pookies_qt.py`)
+
+La ventana principal está organizada en tres pestañas principales:
+
+#### 1. Pestaña `♡ Estudio`
+Es el espacio de trabajo principal para procesar imágenes de forma individual:
+* **Ventanas de visualización:** Dos paneles (`original_preview` y `result_preview`) que muestran la imagen BMP original frente al resultado transformado, reacomodándose solitos al cambiar el tamaño de la ventana sin perder la relación de aspecto (gracias python por).
+* **Controles de ejecución (`Magic controls`):**
+  * *Selector de transformación:* Permite elegir entre ejecutar las 8 transformaciones simultáneamente (`all`), solo escala de grises (`gray`), o una operación individual.
+  * *Threads:* Selector numérico (`QSpinBox`) configurable de `1` a `256` hilos para controlar el paralelismo de OpenMP.
+  * *Kernel desenfoque:* Tamaño de matriz configurable (`1` a `99`, valor por defecto `15`) aplicado a los filtros de desenfoque.
+* **Herramientas adicionales:**
+  * **Ver histograma:** Abre una ventana emergente (`QChartView`) con las curvas de distribución de intensidad para los canales Rojo, Verde y Azul.
+  * **Guardar resultado como…:** Exporta la transformación visualizada actualmente a cualquier ubicación del equipo.
+  * **Limpiar todo:** Restablece las vistas previas, vacía el historial de mediciones en memoria y elimina los archivos temporales de `resultados/`.
+* **Selector rápido de galería:** Permite alternar entre los distintos resultados generados para la imagen actual.
+
+#### 2. Pestaña `✦ Pruebas y rendimiento`
+Diseñada para realizar pruebas de escalabilidad (*benchmarking*) y evaluar el rendimiento multihilo:
+* **Procesamiento por lotes (`run_batch`):** Ejecuta automáticamente las 8 transformaciones sobre un conjunto estandarizado de 10 imágenes (`uno.bmp` hasta `diez.bmp` ubicadas en `img/`), generando 80 imágenes en total.
+* **Registro de tiempos:** Tabla interactiva (`QTableWidget`) que almacena fecha/hora, nombre de archivo, operación, cantidad de hilos utilizados y el tiempo de ejecución reportado directamente en segundos.
+* **Exportar CSV:** Genera un archivo `pookies_tiempos.csv` codificado en UTF-8 con todas las mediciones acumuladas para su posterior análisis o graficación.
+
+#### 3. Pestaña `✿ Galería`
+* Muestra una cuadrícula dinámica (`QGridLayout` de 4 columnas dentro de un `QScrollArea`) con miniaturas de todas las imágenes transformadas almacenadas en `resultados/`, ordenadas de la más reciente a la más antigua, con opción de descarga individual.
+
+
+#### El Motor en C (`pookies_engine.c`)
+
+El archivo `pookies_engine.c` actúa como puente CLI (*Command Line Interface*) entre Python y las funciones de bajo nivel de `img_trans_v2.h`.
 
 ### Análisis de Resultados
 
